@@ -1,14 +1,29 @@
-# SchoolHub Android App
+# SchoolHub Multi-School App
 
-Native Android school app built with Kotlin, XML layouts, Material Design, and intent-based navigation.
+Native Android school app template for a future multi-school Firebase setup.
+
+This folder is separate from the current single-school app:
+
+- Current app: `C:\Users\ASUS\school-management-app\android-app`
+- Multi-school app: `C:\Users\ASUS\school-management-app\multi-school-app`
+
+The Android application ID for this app is:
+
+```text
+com.schoolhub.multischool
+```
+
+Use a separate Firebase project for this app. Do not reuse the current single-school Firebase project.
 
 ## Public Repo Safety
 
 This repository is safe to keep public when real project files stay local:
 
 - Do not commit `app/google-services.json`, `.firebaserc`, `.env*`, `keystore.properties`, or signing keys.
-- Copy `app/google-services.example.json` to `app/google-services.json` locally and use your own Firebase Android app config.
-- Copy `.firebaserc.example` to `.firebaserc` locally and set your Firebase project ID.
+- Create a new Firebase project for multi-school use.
+- Add an Android app in that Firebase project with package name `com.schoolhub.multischool`.
+- Copy the new Firebase `google-services.json` to `app/google-services.json` locally.
+- Copy `.firebaserc.example` to `.firebaserc` locally and set the new Firebase project ID.
 - Configure the first admin through local Gradle properties or environment variables, not source code:
 
 ```properties
@@ -28,7 +43,28 @@ Set the recovery Cloud Function secret as an environment variable named `RECOVER
 - Storage uploads require authentication, path-specific permissions, content type checks, and file-size limits.
 - Firebase Hosting uses HTTPS by default. Publish APKs through GitHub Releases or Firebase Hosting downloads, not inside the source commit.
 
-Implemented app features:
+Planned multi-school structure:
+
+```text
+schools/{schoolId}/shared_state/schoolhub
+schools/{schoolId}/users/{userId}
+schools/{schoolId}/students/{studentId}
+schools/{schoolId}/teachers/{teacherId}
+schools/{schoolId}/attendance/{recordId}
+schools/{schoolId}/homework/{homeworkId}
+schools/{schoolId}/gallery/{imageId}
+```
+
+Planned storage structure:
+
+```text
+schools/{schoolId}/gallery/
+schools/{schoolId}/homework/
+schools/{schoolId}/profiles/
+schools/{schoolId}/facilities/
+```
+
+Current inherited app features:
 
 - Splash screen
 - Role-based login

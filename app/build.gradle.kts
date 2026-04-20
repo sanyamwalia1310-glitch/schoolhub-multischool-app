@@ -26,7 +26,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.sanyam.loginui"
+        applicationId = "com.schoolhub.multischool"
         minSdk = 21
         targetSdk = 35
         versionCode = 5
