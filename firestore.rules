@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    match /shared_state/schoolhub {
+      allow read: if signedIn();
+      allow create: if isAdmin();
+      allow update: if isAdmin() ||
+        (
+          signedIn() &&
+          !changedKeys().hasAny(["users", "deleted_accounts", "approved_accounts", "student_recovery_archives"])
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
