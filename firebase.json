@@ -13,8 +13,26 @@
     "public": "public",
     "ignore": [
       "firebase.json",
+      "downloads/**",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/app",
+        "destination": "/apk/",
+        "type": 302
+      },
+      {
+        "source": "/download",
+        "destination": "/app",
+        "type": 302
+      },
+      {
+        "source": "/hub",
+        "destination": "/apk/",
+        "type": 302
+      }
     ],
     "headers": [
       {
@@ -27,12 +45,7 @@
         ]
       }
     ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ]
+    "rewrites": []
   },
   "functions": [
     {

@@ -1,4 +1,4 @@
-# SchoolHub Multi-School App
+# My School App Multi-School App
 
 Native Android school app template for a future multi-school Firebase setup.
 
@@ -12,6 +12,20 @@ The Android application ID for this app is:
 ```text
 com.schoolhub.multischool
 ```
+
+## Public Download Links
+
+For users, the easiest app links are:
+
+- Hosted short link after Firebase deploy: `https://YOUR_HOSTING_DOMAIN/download`
+- Alternate hosted short link: `https://YOUR_HOSTING_DOMAIN/app`
+- Direct APK file from GitHub CDN: `https://cdn.jsdelivr.net/gh/sanyamwalia1310-glitch/schoolhub-multischool-app@apk-downloads/downloads/school-management-latest.apk`
+
+The repo already includes the public download pages in `public/`:
+
+- `public/index.html` is the main share page.
+- `public/apk/index.html` is the direct APK download page.
+- `public/hub/index.html` forwards old links to `/apk/`.
 
 Use a separate Firebase project for this app. Do not reuse the current single-school Firebase project.
 

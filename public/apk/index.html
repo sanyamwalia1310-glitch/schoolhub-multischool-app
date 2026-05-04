@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e6c74">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Direct Android APK download page for My School App.">
+  <title>My School App APK Download</title>
+  <style>
+    :root {
+      --ink: #10212a;
+      --muted: #5b6971;
+      --line: rgba(16, 33, 42, 0.12);
+      --panel: rgba(255, 255, 255, 0.88);
+      --teal: #0e6c74;
+      --blue: #2a6eff;
+      --shadow: 0 28px 80px rgba(14, 108, 116, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(42, 110, 255, 0.18), transparent 22rem),
+        radial-gradient(circle at 90% 18%, rgba(29, 149, 95, 0.16), transparent 19rem),
+        linear-gradient(140deg, #f4fbff 0%, #fff8ed 50%, #f3fbff 100%);
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: min(760px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      overflow: hidden;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .content {
+      padding: 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(14, 108, 116, 0.08);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .status {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      border: 1px solid rgba(14, 108, 116, 0.12);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(14, 108, 116, 0.05));
+    }
+
+    .status strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .status p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 20px;
+      border-radius: 18px;
+      border: 0;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .button:hover { transform: translateY(-1px); }
+
+    .button.primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      box-shadow: 0 14px 28px rgba(42, 110, 255, 0.18);
+    }
+
+    .button.secondary {
+      color: var(--teal);
+      background: rgba(14, 108, 116, 0.08);
+    }
+
+    .button.ghost {
+      color: var(--ink);
+      background: rgba(16, 33, 42, 0.05);
+      border: 1px solid rgba(16, 33, 42, 0.08);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .card {
+      padding: 15px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .card span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .linkbox {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(14, 108, 116, 0.07);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .linkbox code {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(14, 108, 116, 0.11);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .footer {
+      padding: 18px 36px 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    @media (max-width: 760px) {
+      .content { padding: 26px; }
+      .cards { grid-template-columns: 1fr; }
+      .button { width: 100%; }
+      .footer { padding: 18px 26px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="shell" aria-labelledby="page-title">
+      <div class="content">
+        <div class="eyebrow">Android app download</div>
+        <h1 id="page-title">Download the latest APK.</h1>
+        <p class="lead">
+          This page gives users one easy install button and also starts the latest Android package automatically after a short delay.
+        </p>
+
+        <div class="status">
+          <strong id="statusTitle">Preparing latest Android package...</strong>
+          <p id="statusText">If the browser does not start the file, use the main download button below.</p>
+        </div>
+
+        <div class="actions">
+          <a class="button primary" id="downloadButton" href="#">Download APK</a>
+          <button class="button secondary" id="copyButton" type="button">Copy direct link</button>
+          <a class="button ghost" id="githubButton" href="#" target="_blank" rel="noreferrer">Open GitHub source</a>
+        </div>
+
+        <div class="cards" aria-label="Download details">
+          <div class="card">
+            <strong>Short share link</strong>
+            <span><code>/download</code> or <code>/app</code></span>
+          </div>
+          <div class="card">
+            <strong>Direct source</strong>
+            <span>GitHub-backed APK on the <code>apk-downloads</code> branch</span>
+          </div>
+          <div class="card">
+            <strong>Device support</strong>
+            <span>Android phones and tablets only</span>
+          </div>
+        </div>
+
+        <div class="linkbox" id="directLinkBox"></div>
+      </div>
+
+      <div class="footer">
+        If Android blocks the install, allow installs from your browser after the APK download finishes.
+      </div>
+    </section>
+  </main>
+  <script>
+    const apkUrl = "https://cdn.jsdelivr.net/gh/sanyamwalia1310-glitch/schoolhub-multischool-app@apk-downloads/downloads/school-management-latest.apk";
+    const githubUrl = "https://github.com/sanyamwalia1310-glitch/schoolhub-multischool-app/tree/apk-downloads/downloads";
+    const downloadButton = document.getElementById("downloadButton");
+    const copyButton = document.getElementById("copyButton");
+    const githubButton = document.getElementById("githubButton");
+    const statusTitle = document.getElementById("statusTitle");
+    const statusText = document.getElementById("statusText");
+    const directLinkBox = document.getElementById("directLinkBox");
+
+    downloadButton.href = apkUrl;
+    githubButton.href = githubUrl;
+    directLinkBox.innerHTML = "Direct APK link: <code>" + apkUrl + "</code>";
+
+    let started = false;
+
+    function startDownload() {
+      if (started) return;
+      started = true;
+      statusTitle.textContent = "Opening latest package...";
+      statusText.textContent = "If the file does not start, tap Download APK once.";
+      window.location.href = apkUrl;
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(startDownload, 900);
+    });
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(apkUrl);
+        copyButton.textContent = "Direct link copied";
+      } catch {
+        copyButton.textContent = "Copy failed";
+      }
+      setTimeout(() => {
+        copyButton.textContent = "Copy direct link";
+      }, 1600);
+    });
+  </script>
+</body>
+</html>
